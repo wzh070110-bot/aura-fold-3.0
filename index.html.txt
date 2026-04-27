@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura Fold — Iron × Fold</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --brown-dark: #4a2416;
+    --brown-mid: #7a3d22;
+    --brown-light: #b07050;
+    --brown-pale: #d4a882;
+    --purple: #6b5ce7;
+    --purple-light: #9b8ff5;
+    --charcoal: #2a2420;
+    --gray-mid: #8a7a70;
+    --gold: #c9a84c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 64px;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(74,36,22,0.1);
+  }
+  .nav-left { display: flex; gap: 2rem; align-items: center; }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; font-weight: 700;
+    color: var(--brown-dark);
+    letter-spacing: 0.05em;
+  }
+  .nav-link {
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--gray-mid);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  .nav-link:hover, .nav-link.active { color: var(--brown-dark); }
+  .nav-link.active { border-bottom: 2px solid var(--purple); padding-bottom: 2px; }
+  .nav-right {
+    font-size: 0.85rem; font-weight: 500;
+    color: var(--brown-dark);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    min-height: 100vh;
+    padding: 80px 0 0;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 5rem 5rem;
+    background: var(--warm-white);
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+  }
+  .hero-bg-circle {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: var(--cream);
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 0;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--brown-light);
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-tag span {
+    color: var(--purple);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 10vw, 8rem);
+    line-height: 0.9;
+    color: var(--brown-dark);
+    letter-spacing: 0.03em;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title em {
+    font-style: normal;
+    color: var(--brown-light);
+    display: block;
+  }
+  .hero-desc {
+    font-size: 1rem; line-height: 1.8;
+    color: var(--gray-mid); max-width: 420px;
+    margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; align-items: center;
+    opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    padding: 0.9rem 2rem;
+    background: var(--brown-dark);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    border-radius: 2px;
+  }
+  .btn-primary:hover { background: var(--brown-mid); transform: translateY(-2px); }
+  .btn-primary .arrow { font-size: 1.1rem; }
+  .hero-authors {
+    font-size: 0.8rem; color: var(--brown-light);
+    font-weight: 400; letter-spacing: 0.05em;
+    display: flex; flex-direction: column; gap: 0.1rem;
+  }
+  .hero-img-wrap {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .hero-img-circle {
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    position: relative;
+    opacity: 0; animation: fadeIn 1s 0.5s forwards;
+  }
+  .hero-img-circle img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .hero-left { position: relative; z-index: 1; }
+
+  /* ── EXECUTIVE SUMMARY ── */
+  #summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+    padding: 0;
+  }
+  .summary-left {
+    padding: 7rem 4rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .summary-right {
+    background: var(--brown-dark);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    padding: 5rem 3rem;
+    position: relative; overflow: hidden;
+  }
+  .summary-right::before {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 80px solid rgba(255,255,255,0.04);
+    top: -80px; right: -80px;
+  }
+  .section-label {
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--brown-light);
+    margin-bottom: 1.2rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    color: var(--brown-dark);
+    line-height: 1.15;
+    margin-bottom: 2rem;
+  }
+  .summary-body {
+    font-size: 0.95rem; line-height: 1.85;
+    color: var(--gray-mid);
+    max-width: 520px;
+  }
+  /* pricing cards */
+  .price-cards {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 2.5rem; width: 100%;
+  }
+  .price-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 4px;
+    padding: 1.5rem 1.2rem;
+    text-align: center;
+    color: white;
+    transition: background 0.3s;
+  }
+  .price-card:hover { background: rgba(255,255,255,0.12); }
+  .price-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 700;
+    color: white; display: block;
+    margin-bottom: 0.3rem;
+  }
+  .price-label {
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: rgba(255,255,255,0.55);
+  }
+  .right-label {
+    font-size: 0.72rem; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 1.2rem;
+    align-self: flex-start;
+  }
+
+  /* ── DESCRIPTION ── */
+  #description {
+    padding: 8rem 5rem;
+    background: var(--cream);
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .desc-header {
+    display: flex; align-items: flex-start;
+    gap: 4rem; margin-bottom: 4rem;
+  }
+  .desc-title-wrap {
+    flex: 0 0 auto;
+  }
+  .desc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 700;
+    color: var(--brown-dark);
+    line-height: 1.1;
+    border: 2px solid var(--purple);
+    padding: 1.2rem 1.5rem;
+    display: inline-block;
+  }
+  .desc-intro {
+    font-size: 0.98rem; line-height: 1.85;
+    color: var(--gray-mid);
+    max-width: 640px;
+    border-left: 3px solid var(--brown-pale);
+    padding-left: 1.5rem;
+    align-self: center;
+  }
+  /* stats grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid rgba(74,36,22,0.15);
+    margin-top: 3rem;
+  }
+  .stat-label-box {
+    background: var(--brown-mid);
+    color: white;
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 1.5rem 2rem;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    line-height: 1.5;
+    min-width: 140px;
+  }
+  .stat-item {
+    padding: 2rem 2.5rem;
+    border-left: 1px solid rgba(74,36,22,0.12);
+    display: flex; flex-direction: column;
+    justify-content: center;
+  }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--brown-mid);
+    margin-bottom: 0.4rem;
+  }
+  .stat-desc {
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--gray-mid);
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown-dark);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 3rem 5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem; letter-spacing: 0.1em;
+    color: white;
+  }
+  .footer-team {
+    font-size: 0.8rem; color: rgba(255,255,255,0.4);
+    line-height: 1.6;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 900px) {
+    #hero, #summary { grid-template-columns: 1fr; }
+    .hero-img-wrap { display: none; }
+    .nav-left { gap: 1rem; }
+    nav { padding: 0 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-left">
+    <span class="nav-logo">Aura Fold</span>
+    <a class="nav-link active" href="#hero">Simple Life</a>
+    <a class="nav-link" href="#description">Materials</a>
+  </div>
+  <a class="nav-right" href="#summary">Order Now</a>
+</nav>
+
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">CORE R&D <span>✕</span> PREMIUM</div>
+    <h1 class="hero-title">AURA<em>FOLD</em></h1>
+    <p class="hero-desc">
+      A masterpiece of precision engineering. We integrate ironing and folding into one seamless experience, crafted for the modern household.
+    </p>
+    <div class="hero-cta">
+      <a href="#summary" class="btn-primary">
+        <span class="arrow">→</span> Buy Now — $899
+      </a>
+      <div class="hero-authors">
+        <span>Zhenghao Wang</span>
+        <span>Devin Lin</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <div class="hero-img-circle">
+      <div style="color: var(--brown-light); font-family: 'Bebas Neue'; font-size: 2rem;">[ PRODUCT IMAGE ]</div>
+    </div>
+  </div>
+  <div class="hero-bg-circle"></div>
+</section>
+
+<section id="summary">
+  <div class="summary-left">
+    <p class="section-label reveal">Market Strategy</p>
+    <h2 class="section-title reveal">Direct-to-Consumer<br>Excellence</h2>
+    <p class="summary-body reveal">
+      Aura Fold is not just an appliance; it's a "Time-Saving Investment." By selling directly through our website and exclusive pop-up stores, we eliminate middleman costs to provide industrial-grade technology for your home. 
+      <br><br>
+      Our mission is to bring high-end "Aura Fold" automation into every household, transforming hours of labor into seconds of silence.
+    </p>
+  </div>
+  <div class="summary-right">
+    <p class="right-label reveal">Pricing Structure</p>
+    <div class="price-cards reveal">
+      <div class="price-card">
+        <span class="price-num">$899</span>
+        <span class="price-label">Standard Edition</span>
+      </div>
+      <div class="price-card">
+        <span class="price-num">$1,199</span>
+        <span class="price-label">Premium Plus</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="description">
+  <div class="desc-header">
+    <div class="desc-title-wrap reveal">
+      <h2 class="desc-title">Crafted with<br>Materials</h2>
+    </div>
+    <p class="desc-intro reveal">
+      We select only the best: <strong>Teflon-coated steam plates</strong> to protect your most delicate fabrics, and <strong>industrial-grade motors</strong> for precise folding. Every unit is assembled in our lab with high-precision sensors to ensure a 0% damage rate.
+      <br><br>
+      Compared to competitors, Aura Fold offers a dual-function technology that optimizes the entire garment care process in under 5 minutes.
+    </p>
+  </div>
+
+  <div class="stats-grid reveal">
+    <div class="stat-label-box">CORE<br>STATS</div>
+    <div class="stat-item">
+      <div class="stat-num">83%</div>
+      <div class="stat-desc">Time Saved</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">42°C</div>
+      <div class="stat-desc">Care Temp</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">0.05mm</div>
+      <div class="stat-desc">Fold Precision</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">AURA FOLD</div>
+  <div class="footer-team">
+    Zhenghao Wang · Devin Lin<br>
+    <span style="font-size:0.72rem;opacity:0.6">© 2025 Aura Fold Inc.</span>
+  </div>
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
